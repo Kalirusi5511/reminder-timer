@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: reminder-timer
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .

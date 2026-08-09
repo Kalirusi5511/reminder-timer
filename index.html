@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111827"><title>Erinnerungs-Timer</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="app">
+<header class="topbar">
+  <div><p class="eyebrow">REMINDER TIMER</p><h1>Deine Zeit. Deine Erinnerung.</h1></div>
+  <div class="clock-card"><span id="clock">--:--:--</span><small id="date">--</small></div>
+</header>
+
+<section class="grid">
+<section class="panel">
+<div class="panel-heading"><div><p class="eyebrow" id="formEyebrow">NEU</p><h2 id="formHeading">Erinnerung erstellen</h2></div></div>
+<form id="timerForm">
+<label>Erinnerung<input id="title" maxlength="160" placeholder="z. B. Sonntag nicht einkaufen" required></label>
+
+<div class="mode-tabs">
+<button type="button" class="mode active" data-mode="countdown">Countdown</button>
+<button type="button" class="mode" data-mode="recurring">Wiederkehrend</button>
+</div>
+
+<div id="countdownFields">
+<div class="duration-grid">
+<label>Stunden<input id="hours" type="number" min="0" value="0"></label>
+<label>Minuten<input id="minutes" type="number" min="0" value="5"></label>
+<label>Sekunden<input id="seconds" type="number" min="0" value="0"></label>
+</div>
+<div class="quick-actions"><button type="button" data-minutes="5">5 Min</button><button type="button" data-minutes="15">15 Min</button><button type="button" data-minutes="30">30 Min</button><button type="button" data-minutes="60">1 Std</button></div>
+</div>
+
+<div id="recurringFields" hidden>
+<div class="two-col">
+<label>Wiederholung
+<select id="repeat">
+<option value="daily">Jeden Tag</option>
+<option value="weekly">Bestimmte Wochentage</option>
+<option value="monthly">Jeden Monat</option>
+</select></label>
+<label>Uhrzeit<input id="time" type="time" value="10:00" required></label>
+</div>
+
+<div id="weekdayBox">
+<p class="field-label">Wochentage auswählen</p>
+<div class="weekday-grid">
+<button type="button" class="day" data-day="0">Mo</button><button type="button" class="day" data-day="1">Di</button>
+<button type="button" class="day" data-day="2">Mi</button><button type="button" class="day" data-day="3">Do</button>
+<button type="button" class="day" data-day="4">Fr</button><button type="button" class="day" data-day="5">Sa</button>
+<button type="button" class="day selected" data-day="6">So</button>
+</div>
+<p class="selection-info" id="selectionInfo">Sonntag</p>
+</div>
+
+<div id="monthlyBox" hidden>
+<label>Tag des Monats<input id="monthDay" type="number" min="1" max="31" value="1"></label>
+</div>
+<p class="hint">Du kannst später über ✏️ jede Einstellung wieder ändern.</p>
+</div>
+
+<div class="form-actions">
+<button class="primary" type="submit" id="saveButton">Erinnerung speichern</button>
+<button class="secondary" type="button" id="cancelEdit" hidden>Bearbeiten abbrechen</button>
+</div>
+<p id="formError" class="error"></p>
+</form>
+</section>
+
+<section class="panel">
+<div class="panel-heading"><div><p class="eyebrow">AKTIV</p><h2>Erinnerungen</h2></div><span id="timerCount" class="badge">0</span></div>
+<div id="timerList" class="timer-list"><div class="empty">Noch keine Erinnerungen.</div></div>
+</section>
+</section>
+<footer>Läuft im Browser · Erinnerungen werden lokal gespeichert.</footer>
+</main>
+
+<div id="alertDialog" class="dialog-backdrop" hidden><div class="dialog" role="dialog" aria-modal="true">
+<div class="bell">🔔</div><p class="eyebrow">ERINNERUNG</p><h2 id="alertTitle">Erinnerung</h2><p id="alertMessage"></p><button id="closeDialog" class="primary">Schließen</button>
+</div></div>
+<script src="app.js"></script>
+</body></html>
